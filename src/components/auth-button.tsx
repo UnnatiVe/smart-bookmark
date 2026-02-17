@@ -25,13 +25,13 @@ export default function AuthButton() {
     );
 
     return () => {
-      authListener?.unsubscribe();
+      authListener.subscription.unsubscribe();
     };
   }, [supabase.auth]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
-    router.refresh(); // Refresh the page to trigger middleware redirect
+    router.refresh();
   };
 
   if (loading) {
